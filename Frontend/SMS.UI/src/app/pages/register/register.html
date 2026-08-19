@@ -1,0 +1,120 @@
+<div class="register-container">
+
+  <div class="register-box">
+
+    <h2>Create Your Account</h2>
+
+    <p class="subtitle">
+      Join Student Management System
+    </p>
+
+    @if (error) {
+      <div class="alert alert-error">
+        {{ error }}
+      </div>
+    }
+
+    @if (success) {
+      <div class="alert alert-success">
+        {{ success }}
+      </div>
+    }
+
+    <form (ngSubmit)="onRegister()">
+
+      <!-- Username -->
+      <div class="form-group">
+
+        <label>Username</label>
+
+        <input
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Enter username"
+          [disabled]="loading"
+          required
+          #usernameInput="ngModel">
+
+        @if (usernameInput.invalid && usernameInput.touched) {
+          <span class="error">
+            Username is required
+          </span>
+        }
+
+      </div>
+
+
+      <!-- Password -->
+      <div class="form-group">
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter password"
+          [disabled]="loading"
+          required
+          #passwordInput="ngModel">
+
+        @if (passwordInput.invalid && passwordInput.touched) {
+          <span class="error">
+            Password is required
+          </span>
+        }
+
+      </div>
+
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+
+        <label>Confirm Password</label>
+
+        <input
+          type="password"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          placeholder="Confirm password"
+          [disabled]="loading"
+          required
+          #confirmPasswordInput="ngModel">
+
+        @if (confirmPasswordInput.invalid && confirmPasswordInput.touched) {
+          <span class="error">
+            Please confirm your password
+          </span>
+        }
+
+        @if (confirmPassword && password !== confirmPassword) {
+          <span class="error">
+            Passwords do not match
+          </span>
+        }
+
+      </div>
+
+
+      <!-- Register Button -->
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Creating Account...' : 'Create Account' }}
+      </button>
+
+    </form>
+
+
+    <p class="login-text">
+
+      Already have an account?
+
+      <a routerLink="/login">
+        Login
+      </a>
+
+    </p>
+
+  </div>
+
+</div>

@@ -1,0 +1,231 @@
+<div class="students-page">
+
+  <!-- Header -->
+  <header class="header">
+
+    <div class="logo-section">
+      <h1>SMS</h1>
+      <span>Student Management System</span>
+    </div>
+
+    <div class="header-right">
+      <span>Welcome, {{ username }}</span>
+      <button class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+    </div>
+
+  </header>
+  <!-- Main Content -->
+  <main class="container">
+ 
+    <!-- Page Title -->
+    <div class="page-header">
+
+      <div>
+        <h2>Students</h2>
+        <p>Manage student records</p>
+      </div>
+
+      <button
+        class="add-btn"
+        (click)="openAddForm()">
+
+        + Add Student
+
+      </button>
+
+    </div>
+
+
+    <!-- Messages -->
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <!-- Add/Edit Student Form -->
+    <div *ngIf="showForm" class="form-card">
+
+        <h3>{{ isEditMode ? 'Edit Student' : 'Add New Student' }}</h3>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label>Name</label>
+
+            <input
+              type="text"
+              [(ngModel)]="student.name"
+              [disabled]="loading"
+              placeholder="Enter student name">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Email</label>
+
+            <input
+              type="email"
+              [(ngModel)]="student.email"
+              [disabled]="loading"
+              placeholder="Enter email">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Course</label>
+
+            <input
+              type="text"
+              [(ngModel)]="student.course"
+              [disabled]="loading"
+              placeholder="Enter course">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Age</label>
+
+            <input
+              type="number"
+              [(ngModel)]="student.age"
+              [disabled]="loading"
+              placeholder="Enter age">
+
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            class="save-btn"
+            (click)="saveStudent()"
+            [disabled]="loading">
+
+            {{ loading ? 'Saving...' : (isEditMode ? 'Update' : 'Add') }}
+
+          </button>
+
+
+          <button
+            class="cancel-btn"
+            (click)="cancelForm()"
+            [disabled]="loading">
+
+            Cancel
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+    <!-- Student List -->
+    <div class="table-card">
+
+      <h3>Student List</h3>
+
+      <!-- Loading -->
+      <div *ngIf="loading" class="loading-message">
+        <p>Loading students...</p>
+      </div>
+
+      <!-- No Students -->
+      <div
+        class="no-students"
+        *ngIf="students.length === 0 && !loading">
+
+        <p>No students found.</p>
+
+        <button
+          class="add-btn"
+          (click)="openAddForm()">
+
+          Add First Student
+
+        </button>
+
+      </div>
+
+
+      <!-- Students Table -->
+      <div
+        class="table-container"
+        *ngIf="students.length > 0">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Age</th>
+              <th>Course</th>
+              <th>Created Date</th>
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            <tr *ngFor="let student of students">
+
+              <td>{{ student.id }}</td>
+
+              <td>{{ student.name }}</td>
+
+              <td>{{ student.email }}</td>
+
+              <td>{{ student.age }}</td>
+
+              <td>{{ student.course }}</td>
+
+              <td>{{ student.createdDate | date:'short' }}</td>
+
+              <td>
+                <button
+                  class="edit-btn"
+                  (click)="openEditForm(student)"
+                  [disabled]="loading">
+                  Edit
+                </button>
+                <button
+                  class="delete-btn"
+                  (click)="deleteStudent(student.id)"
+                  [disabled]="loading">
+                  Delete
+                </button>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

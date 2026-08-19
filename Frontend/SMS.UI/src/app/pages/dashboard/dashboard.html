@@ -1,0 +1,152 @@
+<div class="dashboard">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+
+    <div class="logo">
+      <h2>SMS</h2>
+      <span>Student Management System</span>
+    </div>
+
+    <div class="nav-right">
+      <span class="welcome-user">
+        Welcome, {{ username }}
+      </span>
+
+      <button class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+    </div>
+
+  </nav>
+
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+
+      <div>
+        <h1>Dashboard</h1>
+
+        <p>
+          Welcome back, {{ username }}!
+          Manage students and view your system information.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- Statistics -->
+    <section class="stats-container">
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          👨‍🎓
+        </div>
+
+        <div>
+          <h3>Students</h3>
+          <p>Manage Students</p>
+        </div>
+      </div>
+
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          📚
+        </div>
+
+        <div>
+          <h3>Courses</h3>
+          <p>Manage Courses</p>
+        </div>
+      </div>
+
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          📊
+        </div>
+
+        <div>
+          <h3>Reports</h3>
+          <p>View Reports</p>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- Quick Actions -->
+    <section class="quick-section">
+
+      <h2>Quick Actions</h2>
+
+      <div class="action-container">
+
+        <div class="action-card" (click)="goToStudents()">
+
+          <div class="action-icon">
+            👨‍🎓
+          </div>
+
+          <h3>Students</h3>
+
+          <p>
+            View and manage student records.
+          </p>
+
+          <button>
+            View Students
+          </button>
+
+        </div>
+
+
+        <div class="action-card">
+
+          <div class="action-icon">
+            ➕
+          </div>
+
+          <h3>Add Student</h3>
+
+          <p>
+            Add a new student to the system.
+          </p>
+
+          <button>
+            Add Student
+          </button>
+
+        </div>
+
+
+        <div class="action-card">
+
+          <div class="action-icon">
+            📋
+          </div>
+
+          <h3>Reports</h3>
+
+          <p>
+            View student management reports.
+          </p>
+
+          <button>
+            View Reports
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
